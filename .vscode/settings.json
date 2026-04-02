@@ -1,0 +1,8 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^cd /workspaces/ergandumlestari/gandumlestari && php artisan make:filament-page Login --panel=admin$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}
