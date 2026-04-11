@@ -15,7 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('name'); // Kolom nama produk
             $table->text('description')->nullable(); // Kolom deskripsi (boleh kosong)
-            $table->integer('price'); // Kolom harga
+            $table->integer('price'); // Kolom harga jual
+            $table->integer('purchase_price')->default(0); // Harga Modal/Beli
             $table->integer('stock'); // Kolom jumlah stok
             $table->timestamps();
         });

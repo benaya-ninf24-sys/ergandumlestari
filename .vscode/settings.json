@@ -3,6 +3,15 @@
         "/^cd /workspaces/ergandumlestari/gandumlestari && php artisan make:filament-page Login --panel=admin$/": {
             "approve": true,
             "matchCommandLine": true
-        }
+        },
+        "/^cd /workspaces/ergandumlestari/gandumlestari && sqlite3 database/database\\.sqlite \"\\.schema orders\" \\| head -20$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^cd /workspaces/ergandumlestari/gandumlestari && php artisan cache:clear && php artisan filament:cache-components$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "sqlite3": true
     }
 }

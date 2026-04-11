@@ -78,23 +78,30 @@ class CustomerResource extends Resource
     {
         return $table
             ->columns([
+                TextColumn::make('code')
+                    ->label('Kode Customer')
+                    ->searchable()
+                    ->sortable(),
+                    
                 TextColumn::make('name')
                     ->label('Nama Pelanggan')
-                    ->searchable(),
+                    ->searchable()
+                    ->sortable(),
                     
                 TextColumn::make('phone')
-                    ->label('Nomor HP')
+                    ->label('No. Telepon')
                     ->searchable(),
                     
-                TextColumn::make('address')
-                    ->label('Alamat')
-                    ->limit(50),
+                TextColumn::make('city')
+                    ->label('Kota'),
             ])
             ->filters([
                 //
             ])
             ->actions([
+                Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
+                Tables\Actions\DeleteAction::make(),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
@@ -115,6 +122,7 @@ class CustomerResource extends Resource
         return [
             'index' => Pages\ListCustomers::route('/'),
             'create' => Pages\CreateCustomer::route('/create'),
+            'view' => Pages\ViewCustomer::route('/{record}'),
             'edit' => Pages\EditCustomer::route('/{record}/edit'),
         ];
     }

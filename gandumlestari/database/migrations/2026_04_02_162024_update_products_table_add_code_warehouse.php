@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::table('products', function (Blueprint $table) {
             $table->string('code')->unique()->nullable()->after('id');
             $table->string('warehouse')->default('Toko')->after('name');
-            $table->renameColumn('stock', 'qty');
+            // Tidak rename stock -> qty, karena kita pakai stock sebagai nama kolom
         });
     }
 
@@ -26,7 +26,6 @@ return new class extends Migration
         Schema::table('products', function (Blueprint $table) {
             $table->dropColumn('code');
             $table->dropColumn('warehouse');
-            $table->renameColumn('qty', 'stock');
         });
     }
 };

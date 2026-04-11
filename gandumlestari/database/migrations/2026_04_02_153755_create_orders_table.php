@@ -30,7 +30,10 @@ return new class extends Migration
             $table->integer('sub_total')->default(0);
             $table->integer('discount_total')->default(0);
             $table->integer('tax_total')->default(0);
+            $table->integer('price_before_tax')->default(0);
+            $table->integer('price_including_tax')->default(0);
             $table->integer('grand_total')->default(0);
+            $table->integer('total_profit')->default(0); // Laba Kotor (Grand Total - Total HPP)
             $table->timestamps();
         });
     }
